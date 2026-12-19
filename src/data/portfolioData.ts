@@ -248,32 +248,6 @@ export const portfolioData = {
       ],
       visualClass: "visual-photo",
     },
-    {
-      id: "editorial-portfolio-web",
-      title: "Website Portofolio Editorial Interaktif",
-      category: "web-uiux",
-      categoryLabel: "Web & UI/UX",
-      period: "2026",
-      role: "Desain UI/UX & Pengembangan Web · Proyek Pribadi",
-      summary:
-        "Merancang dan membangun situs portofolio responsif bergaya editorial dengan fokus pada keterbacaan HRD, galeri foto interaktif, dan performa modern.",
-      impact:
-        "Menyatukan identitas media kreatif dan latar belakang Teknik Informatika dalam satu pengalaman web cepat, responsif, dan ramah rekruter.",
-      deliverables: [
-        "Sistem tipografi editorial (Cormorant Garamond & DM Sans) dan tata letak responsif",
-        "Galeri studi kasus, penampil layar penuh (swipe & keyboard), dan pratinjau CV PDF",
-        "Arsitektur komponen modular Next.js App Router, SEO metadata, dan animasi Framer Motion",
-      ],
-      tools: ["Next.js", "React.js", "TypeScript", "Framer Motion", "Desain UI/UX"],
-      visualLabel: "Pratinjau perancangan website portofolio editorial",
-      gallery: [],
-      visualClass: "visual-web",
-      caseStudyHighlights: [
-        { label: "Pendekatan", value: "Editorial Dark · Aksen Emas" },
-        { label: "Teknologi", value: "Next.js 16 · React 19 · Framer Motion" },
-        { label: "Aksesibilitas", value: "Navigasi Keyboard & Reduced Motion" },
-      ],
-    },
   ] satisfies PortfolioProject[],
   roleLenses: [
     {
