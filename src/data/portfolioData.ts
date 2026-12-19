@@ -248,6 +248,33 @@ export const portfolioData = {
       ],
       visualClass: "visual-photo",
     },
+    {
+      id: "pokemon-tcg-tracker",
+      title: "Pokémon TCG Tracker — Live Board & Damage Counter",
+      category: "web-uiux",
+      categoryLabel: "Aplikasi Web · Real-Time",
+      period: "2026",
+      role: "Desain UI/UX & Pengembangan Web · Proyek Coding",
+      summary:
+        "Membangun aplikasi pelacak papan pertandingan dan penghitung damage Pokémon TCG berbahasa Indonesia dengan sinkronisasi room real-time untuk dua pemain sekaligus.",
+      impact:
+        "Memudahkan pemain memantau status pertandingan secara sinkron (giliran, skor Bo3, Prize Card, Energy, kondisi status, hingga perluasan 8 slot Bench) dari satu antarmuka responsif.",
+      deliverables: [
+        "Sinkronisasi status pertandingan antar perangkat secara real-time berbasis kode room (Live Sync)",
+        "Tata letak papan dua pemain (Lawan & Pemain) dengan tombol tukar sudut pandang (POV), pelacak giliran, Bo3, Stadium, dan Undo/Reset",
+        "Manajemen status kartu mendetail: Max HP, Energy, Tool, Special Conditions, damage counter cepat, Switch to Active, dan ekspansi 5→8 slot Bench (Area Zero)",
+      ],
+      tools: ["JavaScript", "HTML & CSS", "Firebase Hosting", "Real-Time Sync", "Desain UI/UX"],
+      visualLabel: "Pratinjau antarmuka aplikasi Pokémon TCG Tracker & Damage Counter",
+      image: "/images/poke-tcg-counter-preview.png",
+      gallery: [
+        {
+          src: "/images/poke-tcg-counter-preview.png",
+          alt: "Tampilan papan dua pemain Pokémon TCG Tracker dengan Live Sync room, penghitung damage, Prize Card, dan status kondisi",
+        },
+      ],
+      visualClass: "visual-photo",
+    },
   ] satisfies PortfolioProject[],
   roleLenses: [
     {
