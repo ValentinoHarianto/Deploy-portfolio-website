@@ -1,7 +1,46 @@
-// Ganti teks, gambar, dan URL Google Drive di sini. Letakkan berkas CV PDF di public/.
+// Ganti teks, gambar, tautan media sosial, dan URL Google Drive di sini. Letakkan berkas CV PDF di public/.
+
+export type ProjectCategory = "semua" | "dokumentasi" | "web-uiux";
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: Exclude<ProjectCategory, "semua">;
+  categoryLabel: string;
+  period: string;
+  role: string;
+  summary: string;
+  impact: string;
+  deliverables: string[];
+  tools: string[];
+  visualLabel: string;
+  image?: string;
+  gallery: GalleryPhoto[];
+  visualClass: string;
+  liveUrl?: string;
+  caseStudyHighlights?: { label: string; value: string }[];
+}
+
+export interface RoleLens {
+  id: string;
+  label: string;
+  description: string;
+  matchedGroups: string[];
+}
+
+export interface TestimonialItem {
+  quote: string;
+  author: string;
+  role: string;
+}
 
 const campusCoverImage = "/images/IMG_8843.jpeg";
-const campusDocumentationPhotos = [
+const campusDocumentationPhotos: GalleryPhoto[] = [
   {
     src: campusCoverImage,
     alt: "Pembawa acara di panggung kegiatan Soerats",
@@ -33,7 +72,7 @@ const campusDocumentationPhotos = [
 ];
 
 const churchCoverImage = "/images/church-documentation.jpg";
-const churchDocumentationPhotos = [
+const churchDocumentationPhotos: GalleryPhoto[] = [
   {
     src: churchCoverImage,
     alt: "Peserta kegiatan gereja bernyanyi bersama",
@@ -62,6 +101,12 @@ const churchDocumentationPhotos = [
     src: "/images/frontliners-stage.jpg",
     alt: "Penampilan musik dengan para pengisi acara di atas panggung",
   },
+];
+
+export const projectCategoryFilters: { id: ProjectCategory; label: string }[] = [
+  { id: "semua", label: "Semua Karya" },
+  { id: "dokumentasi", label: "Dokumentasi & Multimedia" },
+  { id: "web-uiux", label: "Web & UI/UX" },
 ];
 
 export const portfolioData = {
@@ -96,6 +141,9 @@ export const portfolioData = {
   phoneDigits: "6281282826717",
   instagram: "https://instagram.com/valensavan",
   instagramHandle: "@valensavan",
+  // Opsional: isi tautan LinkedIn & GitHub di sini agar otomatis tampil di bagian Kontak dan metadata SEO.
+  linkedinUrl: "",
+  githubUrl: "",
   relatedInstagramAccounts: [
     {
       name: "BEM SCU",
@@ -126,10 +174,14 @@ export const portfolioData = {
     {
       id: "campus-documentation",
       title: "Dokumentasi dan Publikasi Kampus",
+      category: "dokumentasi",
+      categoryLabel: "Dokumentasi & Publikasi",
       period: "2025 — 2026",
       role: "Staf Informasi dan Media · BEM SCU dan Soerats",
       summary:
         "Mendokumentasikan acara dan mendukung produksi materi publikasi media sosial untuk kegiatan BEM SCU dan Soerats.",
+      impact:
+        "Menjaga konsistensi visual publikasi dan turut memproduksi sekitar 60% konten video di kanal @bemscu dan @soerats2026.",
       deliverables: [
         "Fotografi panggung dan dokumentasi momen utama",
         "Produksi materi publikasi dan promosi kampus",
@@ -144,22 +196,116 @@ export const portfolioData = {
     {
       id: "church-documentation",
       title: "Dokumentasi dan Multimedia Gereja",
+      category: "dokumentasi",
+      categoryLabel: "Multimedia & Dokumentasi",
       period: "2024 — Sekarang",
       role: "Tim Multimedia dan Acara · Kepanitiaan Gereja",
       summary:
         "Menangani operasional multimedia serta dokumentasi foto dan video untuk kebutuhan publikasi dan arsip kegiatan.",
+      impact:
+        "Mendukung kelancaran visual acara secara langsung (kamera, OBS, Resolume, tata cahaya) serta arsip dokumentasi rapi.",
       deliverables: [
         "Pengoperasian kamera, OBS Studio, Resolume Arena, dan pencahayaan",
         "Dokumentasi foto dan video penampilan panggung",
         "Penyuntingan materi visual untuk publikasi dan arsip",
       ],
-      tools: ["Pengoperasian Kamera", "OBS Studio", "Resolume Arena", "Pencahayaan", "Penyuntingan Video"],
+      tools: [
+        "Pengoperasian Kamera",
+        "OBS Studio",
+        "Resolume Arena",
+        "Pencahayaan",
+        "Penyuntingan Video",
+      ],
       visualLabel: "Dokumentasi kegiatan gereja",
       image: churchDocumentationPhotos[0].src,
       gallery: churchDocumentationPhotos,
       visualClass: "visual-photo",
     },
-  ],
+    {
+      id: "perkap-unika-portal",
+      title: "PERKAP UNIKA — Portal Peminjaman Alat",
+      category: "web-uiux",
+      categoryLabel: "Aplikasi Web · Full-Stack",
+      period: "2026",
+      role: "Full-Stack Web & UI/UX · Proyek Coding",
+      summary:
+        "Merancang dan membangun portal peminjaman alat perlengkapan untuk lingkungan Universitas Katolik Soegijapranata dengan akses login khusus email resmi kampus.",
+      impact:
+        "Menyediakan gerbang autentikasi tunggal Google Kampus serta arsitektur frontend-backend terpisah yang siap diakses lewat web maupun perangkat seluler (PWA).",
+      deliverables: [
+        "Antarmuka web responsif berbasis React & Vite dengan dukungan Progressive Web App (PWA)",
+        "Integrasi autentikasi khusus akun Google resmi kampus dan alur akses terverifikasi",
+        "Layanan API backend terpisah berbasis Express.js untuk pengelolaan data peminjaman alat",
+      ],
+      tools: ["React.js", "Vite", "Express.js", "PWA", "Desain UI/UX"],
+      visualLabel: "Pratinjau antarmuka portal PERKAP UNIKA - Sistem Peminjaman Alat",
+      image: "/images/perkap-unika-preview.png",
+      gallery: [
+        {
+          src: "/images/perkap-unika-preview.png",
+          alt: "Tampilan portal masuk PERKAP UNIKA — Sistem Peminjaman Alat dengan autentikasi Google Kampus",
+        },
+      ],
+      visualClass: "visual-photo",
+    },
+    {
+      id: "editorial-portfolio-web",
+      title: "Website Portofolio Editorial Interaktif",
+      category: "web-uiux",
+      categoryLabel: "Web & UI/UX",
+      period: "2026",
+      role: "Desain UI/UX & Pengembangan Web · Proyek Pribadi",
+      summary:
+        "Merancang dan membangun situs portofolio responsif bergaya editorial dengan fokus pada keterbacaan HRD, galeri foto interaktif, dan performa modern.",
+      impact:
+        "Menyatukan identitas media kreatif dan latar belakang Teknik Informatika dalam satu pengalaman web cepat, responsif, dan ramah rekruter.",
+      deliverables: [
+        "Sistem tipografi editorial (Cormorant Garamond & DM Sans) dan tata letak responsif",
+        "Galeri studi kasus, penampil layar penuh (swipe & keyboard), dan pratinjau CV PDF",
+        "Arsitektur komponen modular Next.js App Router, SEO metadata, dan animasi Framer Motion",
+      ],
+      tools: ["Next.js", "React.js", "TypeScript", "Framer Motion", "Desain UI/UX"],
+      visualLabel: "Pratinjau perancangan website portofolio editorial",
+      gallery: [],
+      visualClass: "visual-web",
+      caseStudyHighlights: [
+        { label: "Pendekatan", value: "Editorial Dark · Aksen Emas" },
+        { label: "Teknologi", value: "Next.js 16 · React 19 · Framer Motion" },
+        { label: "Aksesibilitas", value: "Navigasi Keyboard & Reduced Motion" },
+      ],
+    },
+  ] satisfies PortfolioProject[],
+  roleLenses: [
+    {
+      id: "all",
+      label: "Semua Kompetensi",
+      description: "Gambaran lengkap keterampilan kreatif, multimedia, teknologi web, dan kolaborasi.",
+      matchedGroups: [
+        "Media dan Konten",
+        "Desain dan Multimedia",
+        "Pemrograman dan Web",
+        "Kompetensi Profesional",
+      ],
+    },
+    {
+      id: "social-content",
+      label: "Social Media & Konten",
+      description: "Relevan untuk peran Social Media Specialist, Content Creator, dan Creative Publication.",
+      matchedGroups: ["Media dan Konten", "Kompetensi Profesional"],
+    },
+    {
+      id: "multimedia-event",
+      label: "Multimedia & Dokumentasi",
+      description: "Relevan untuk peran Photographer, Videographer, Video Editor, dan Event Multimedia.",
+      matchedGroups: ["Media dan Konten", "Desain dan Multimedia"],
+    },
+    {
+      id: "web-uiux",
+      label: "UI/UX & Web Dev",
+      description: "Relevan untuk peran Frontend / Web Developer Intern dan UI/UX Designer.",
+      matchedGroups: ["Desain dan Multimedia", "Pemrograman dan Web", "Kompetensi Profesional"],
+    },
+  ] satisfies RoleLens[],
   education: [
     {
       period: "2023 — Sekarang",
@@ -242,4 +388,6 @@ export const portfolioData = {
       items: ["Komunikasi", "Koordinasi Tim", "Pemecahan Masalah", "Manajemen Waktu"],
     },
   ],
+  // Opsional: tambahkan 1–2 kutipan rekomendasi dari ketua divisi BEM, Soerats, atau koordinator multimedia.
+  testimonials: [] as TestimonialItem[],
 };

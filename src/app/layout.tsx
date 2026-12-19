@@ -21,31 +21,39 @@ const siteUrl =
     ? `https://${process.env.VERCEL_URL}`
     : "http://localhost:3000");
 const pageTitle = `${portfolioData.name} — ${portfolioData.role}`;
-const pageDescription =
-  `Portofolio ${portfolioData.name} dengan fokus pada media sosial, produksi konten, fotografi, videografi, multimedia, dan dokumentasi acara.`;
+const pageDescription = `Portofolio ${portfolioData.name}: media kreatif, pengelolaan media sosial, produksi konten, fotografi, videografi, multimedia acara, UI/UX, dan pengembangan web.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: pageTitle,
   description: pageDescription,
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    portfolioData.name,
+    "Portofolio Media Kreatif",
+    "Fotografi Semarang",
+    "Videografi",
+    "Content Creation",
+    "Social Media Management",
+    "Multimedia Acara",
+    "Teknik Informatika SCU",
+    "UI/UX",
+    "Web Development",
+  ],
   openGraph: {
     title: pageTitle,
     description: pageDescription,
+    url: "/",
     type: "website",
     locale: "id_ID",
     siteName: portfolioData.name,
-    images: [
-      {
-        url: portfolioData.portrait,
-        alt: `Foto ${portfolioData.name}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: [portfolioData.portrait],
   },
 };
 
